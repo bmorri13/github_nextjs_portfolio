@@ -1,6 +1,43 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "github>bmorri13/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "What draws the page comes apart from the weekly group, so the page gets looked at. eslint-config-next must match Next.js.",
+      "matchPackageNames": [
+        "next",
+        "eslint-config-next",
+        "react",
+        "react-dom",
+        "tailwindcss"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "Next.js, React and Tailwind"
+    },
+    {
+      "description": "Held at Tailwind 3 on purpose: 4 is a migration.",
+      "matchPackageNames": [
+        "tailwindcss"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "The Node.js types follow the Node.js version the workflows build with. Move them together by hand.",
+      "matchPackageNames": [
+        "@types/node"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    }
   ]
 }
