@@ -1,0 +1,53 @@
+# Builds the site on a pull request, the way the deploy does on main. Nothing else runs
+# the code before a merge, and a merge publishes the site.
+name: Build check
+
+on:
+  pull_request:
+    # Everything the build reads. The dependency agent counts a workflow as a check of a
+    # change only when its paths cover the files, so don't remove the filter.
+    paths:
+      - "src/**"
+      - "public/**"
+      - "*.json"
+      - "*.ts"
+      - "*.mjs"
+      - .github/workflows/build-check.yml
+
+# Runs the pull request's own code and its new dependencies: read-only, and no secrets.
+permissions:
+  contents: read
+
+concurrency:
+  group: build-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Lint and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # The same Node version as the deploy workflow.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npx --no-install next build
+      # The build can succeed and still export a broken page.
+      - name: Check the exported page
+        run: |
+          grep -q "Bryan Morrison" out/index.html
+          test -s out/404.html
+          assets=$(grep -oE '/_next/static/[^"\\? ]+\.(css|js)' out/index.html | sort -u)
+          grep -q '\.css$' <<< "$assets"
+          grep -q '\.js$' <<< "$assets"
+          while read -r asset; do
+            test -s "out$asset" || { echo "::error::index.html links $asset, which was not exported"; exit 1; }
+          done <<< "$assets"
+          echo "$(wc -l <<< "$assets") linked stylesheets and scripts, all exported"
