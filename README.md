@@ -45,7 +45,7 @@
     'use client'
 
     import { useState } from 'react'
-    import { Moon, Sun, Code, Linkedin, Twitter } from 'lucide-react'
+    import { Moon, Sun, Code } from 'lucide-react'
     import { Button } from "@/components/ui/button"
     import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 
