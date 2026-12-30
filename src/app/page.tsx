@@ -2,7 +2,8 @@ import Image from 'next/image'
 import portfolio_image from '../../public/portfolio_image.webp'
 import ProjectsSection from '@/components/ProjectsSection'
 import CertificationsSection from '@/components/CertificationsSection'
-import { ArrowUpRight, Github, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { GithubIcon } from "@/components/GithubIcon";
 
 const EMAIL = "bryanmorrison017@gmail.com";
 const GITHUB = "https://github.com/bmorri13";
@@ -216,7 +217,7 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="focus-ring inline-flex items-center gap-2 rounded-md border border-line-strong px-5 py-3 text-sm font-semibold text-fg transition-colors hover:border-fg-3"
                 >
-                  <Github size={16} aria-hidden="true" />
+                  <GithubIcon size={16} aria-hidden="true" />
                   GitHub
                   <span className="sr-only">(opens in new tab)</span>
                 </a>

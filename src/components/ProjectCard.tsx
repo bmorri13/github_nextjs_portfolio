@@ -1,4 +1,6 @@
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+
+import { GithubIcon } from "@/components/GithubIcon";
 
 interface ProjectCardProps {
   title: string;
@@ -59,7 +61,7 @@ export default function ProjectCard({ title, description, content, stack, live, 
               rel="noopener noreferrer"
               className="focus-ring group inline-flex items-center gap-1.5 rounded-sm py-1.5 text-fg-2 transition-colors hover:text-fg"
             >
-              <Github size={16} aria-hidden="true" />
+              <GithubIcon size={16} aria-hidden="true" />
               <span className="underline decoration-line-strong transition-colors group-hover:decoration-fg-3">
                 GitHub
               </span>
